@@ -1,0 +1,167 @@
+:root { 
+    --p:#2c3e50; 
+    --g:#27ae60; 
+    --b:#2980b9; 
+    --o:#e67e22; 
+    --pu:#8e44ad; 
+    --bg:#f4f7f6; 
+}
+
+* { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body { 
+    font-family: sans-serif; 
+    direction: rtl; 
+    background: var(--bg); 
+    color: var(--p); 
+    
+    /* منع السحب لتحديث الصفحة ومنع ظهور الدائرة */
+    overscroll-behavior-y: contain; 
+    
+    /* منع ظهور القائمة المنبثقة عند الضغط المطول (اختياري لجعل الشعور كأنه تطبيق) */
+    -webkit-touch-callout: none; 
+    user-select: none;
+}
+.hidden { 
+    display: none !important; 
+}
+
+/* الهيدر */
+.header { 
+    background: #fff; 
+    padding: 15px; 
+    display: flex; 
+    align-items: center; 
+    border-bottom: 1px solid #ddd; 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+    height: 60px; 
+}
+
+.btn-back { 
+    background: #eee; 
+    border: none; 
+    padding: 8px 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+.header .title { 
+    margin-right: 15px; 
+    font-weight: bold; 
+}
+
+/* الواجهة الرئيسية */
+.hero-container { 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    background: #fff; 
+}
+
+.huge-logo { 
+    width: 150px; 
+    height: 150px; 
+    border-radius: 30px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* أزرار القائمة الرئيسية */
+.menu-grid { 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.menu-item { 
+    width: 100%;
+    min-height: 85px;
+    padding: 15px;
+    border-radius: 20px; 
+    color: #ffffff !important; 
+    font-size: 22px !important; 
+    font-weight: bold; 
+    border: none;
+    cursor: pointer; 
+    display: flex !important; 
+    align-items: center; 
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-family: inherit;
+
+    /* إصلاح ظهور النص */
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+}
+
+.green { background-color: var(--g) !important; }
+.blue { background-color: var(--b) !important; }
+.orange { background-color: var(--o) !important; }
+.purple { background-color: var(--pu) !important; }
+
+/* الكروت */
+.card { 
+    background: #fff; 
+    margin: 15px; 
+    padding: 20px; 
+    border-radius: 20px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+}
+
+input, select, textarea { 
+    width: 100%; 
+    padding: 15px; 
+    margin: 10px 0; 
+    border-radius: 12px; 
+    border: 1px solid #ccc; 
+    font-size: 16px; 
+    font-family: inherit; 
+}
+
+.btn-confirm { 
+    background: var(--p); 
+    color: #fff; 
+    width: 100%; 
+    padding: 18px; 
+    border: none; 
+    border-radius: 12px; 
+    font-size: 18px; 
+    font-weight: bold; 
+}
+
+.day-card { 
+    background: #fff; 
+    margin: 10px 15px; 
+    padding: 20px; 
+    border-radius: 15px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-right: 8px solid var(--b); 
+}
+
+.profit-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+.profit-table th, 
+.profit-table td { 
+    padding: 10px; 
+    border: 1px solid #eee; 
+    text-align: center; 
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SUZUKI Manager</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="home-page" class="page-content">
+    <div class="hero-container">
+        <div class="logo-wrapper" onclick="showPage('main-menu')">
+            <img src="logo.png" alt="SUZUKI" class="huge-logo">
+        </div>
+        <h1>SUZUKI Manager</h1>
+        <p>إدارة المصروفات والإيرادات اليومية</p>
+    </div>
+</section>
+
+<section id="main-menu" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('home-page')">⬅ رجوع</button>
+        <span class="title">القائمة الرئيسية</span>
+    </div>
+
+    <div class="menu-grid">
+        <button class="menu-item green" onclick="openRecord()">➕ تسجيل عملية</button>
+        <button class="menu-item blue" onclick="showPage('history-page')">📅 عرض السجلات</button>
+        <button class="menu-item orange" onclick="showPage('external-page')">📥 إدخال من واتساب</button>
+        <button class="menu-item purple" onclick="showPage('profits-page')">💰 الأرباح</button>
+    </div>
+</section>
+
+<section id="record-page" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('main-menu')">⬅ رجوع</button>
+    </div>
+
+    <div class="card">
+        <h3 id="record-title">تسجيل جديد</h3>
+
+        <input type="hidden" id="edit-id">
+        <input type="number" id="amount" placeholder="أدخل المبلغ" inputmode="numeric">
+
+        <select id="type" onchange="checkType()">
+            <option value="income">إيراد (وارد)</option>
+            <option value="expense">مصروف</option>
+        </select>
+
+        <div id="expense-reason-box" class="hidden">
+            <input type="text" id="reason" placeholder="سبب المصروف...">
+        </div>
+
+        <button class="btn-confirm" onclick="saveData()">حفظ</button>
+    </div>
+</section>
+
+<section id="history-page" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('main-menu')">⬅ رجوع</button>
+    </div>
+    <div id="days-container"></div>
+</section>
+
+<section id="day-details-page" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('history-page')">⬅ رجوع</button>
+    </div>
+    <h3 id="current-day-title" style="text-align:center"></h3>
+    <div id="details-list"></div>
+</section>
+
+<section id="profits-page" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('main-menu')">⬅ رجوع</button>
+    </div>
+
+    <div class="card">
+        <div class="profit-summary">
+            <span id="profit-label">
+                إجمالي الربح العام: <strong id="total-profits-val">0</strong>
+            </span>
+            <select id="month-filter" onchange="renderProfits()"></select>
+        </div>
+
+        <table class="profit-table" id="profit-table-el" style="display:none;">
+            <thead>
+                <tr>
+                    <th>التاريخ</th>
+                    <th>الربح</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="profits-body"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="external-page" class="page-content hidden">
+    <div class="header">
+        <button class="btn-back" onclick="showPage('main-menu')">⬅ رجوع</button>
+    </div>
+
+    <div class="card">
+        <h3>إدخال تقرير من واتساب</h3>
+        <textarea id="external-text" rows="8" placeholder="الصق رسالة الواتساب هنا..."></textarea>
+        <button class="btn-confirm" onclick="quickAdd()">إضافة البيانات</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
